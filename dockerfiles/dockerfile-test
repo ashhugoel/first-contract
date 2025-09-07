@@ -1,0 +1,28 @@
+# Rust with Debian base
+FROM rust:1-bullseye
+
+# System deps needed by solana crates (openssl, pkg-config, etc.)
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    build-essential pkg-config libssl-dev libudev-dev ca-certificates curl git \
+ && rm -rf /var/lib/apt/lists/*
+
+# User + UID/GID
+ARG USER=dev
+ARG UID=1000
+ARG GID=1000
+RUN groupadd -g ${GID} ${USER} \
+ && useradd -m -u ${UID} -g ${GID} -s /bin/bash ${USER}
+
+# Pre-create cargo dirs (so we can mount caches)
+ENV CARGO_HOME=/usr/local/cargo
+ENV RUSTUP_HOME=/usr/local/rustup
+
+# Fix ownership (after user exists!)
+RUN mkdir -p /workspace /usr/local/cargo /usr/local/rustup \
+ && chown -R ${UID}:${GID} /workspace /usr/local/cargo /usr/local/rustup
+
+# Workdir
+WORKDIR /workspace
+
+# Default shell
+USER ${USER}

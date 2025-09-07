@@ -1,0 +1,15 @@
+services:
+  node-test:
+    build: .
+    working_dir: /workspace
+    volumes:
+      - ./client:/workspace:delegated   # or '.' if your app root is repo root
+      - client_node_modules:/workspace/node_modules
+    tty: true
+    stdin_open: true
+    # NOTE: use sh, not bash, on Alpine unless you installed bash
+    command: sh -c "if [ -f package-lock.json ]; then npm ci --include=dev; else npm install --include=dev; fi; tail -f /dev/null"
+
+
+volumes:
+  client_node_modules:
