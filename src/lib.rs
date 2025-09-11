@@ -5,6 +5,7 @@ use solana_program::{
     entrypoint::ProgramResult,
     pubkey::Pubkey,
 };
+use solana_sdk::{message::Instruction, program::invoke};
 
 entrypoint!(process_instruction);
 
@@ -30,7 +31,13 @@ pub fn process_instruction(
     }
 
     counter.serialize(&mut *data_account.data.borrow_mut());
+    
 
+    let inx = Instruction{
+         program_id :
+    }
+
+    invoke(instruction, account_infos)
     Ok(())
 }
 

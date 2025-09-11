@@ -16,3 +16,10 @@ solana-program = "3"
 solana-program-test = "3"   # same major as solana-program
 solana-sdk = "3"            # client types (Pubkey, Keypair, Transaction…)
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+
+[workspace]
+members = [
+    "cpi-contract",
+
+]
